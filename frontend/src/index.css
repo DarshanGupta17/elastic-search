@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-btn bg-primary px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-primary-deep disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-btn border border-hairline-strong bg-canvas px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-canvas-soft disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-btn border border-danger/30 bg-canvas px-4 py-2 text-sm font-medium text-danger transition-colors hover:bg-red-50 disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-card border border-hairline bg-canvas shadow-lift;
+  }
+  .input {
+    @apply w-full rounded-btn border border-hairline bg-canvas px-3 py-2 text-sm text-ink outline-none transition-colors focus:border-primary;
+  }
+  .label {
+    @apply text-xs font-medium text-ink-mute;
+  }
+  .section-scroll {
+    @apply min-h-0 flex-1 overflow-y-auto;
+  }
+}
